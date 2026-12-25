@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transforma.me | Consultoria Ambiental, Segurança do Trabalho, Civil e Industrial</title>
+  <meta name="description" content="Portfólio técnico da Transforma.me: consultoria ambiental, segurança do trabalho, engenharia civil e soluções industriais." />
+  <style>
+    :root {
+      --azul: #0b4f9c;
+      --azul-escuro: #07356a;
+      --laranja: #f37000;
+      --laranja-hover: #d86200;
+      --fundo: #f6f8fb;
+      --branco: #ffffff;
+      --texto: #1e293b;
+      --muted: #526071;
+      --borda: #e2e8f0;
+      --sombra: 0 10px 30px rgba(7, 53, 106, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--azul);
+    }
+
+    .brand img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand span em {
+      font-style: normal;
+      color: var(--laranja);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--laranja);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 1.1rem;
+      color: var(--azul);
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--laranja);
+      color: var(--branco);
+    }
+
+    .btn-primary:hover {
+      background: var(--laranja-hover);
+    }
+
+    .btn-secondary {
+      background: var(--branco);
+      color: var(--azul);
+      border-color: var(--azul);
+    }
+
+    .btn-secondary:hover {
+      background: #eef4fb;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      background: linear-gradient(135deg, #ffffff 0%, #eef4fb 100%);
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(11, 79, 156, 0.1);
+      color: var(--azul);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      color: var(--azul-escuro);
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      color: var(--laranja);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 26px;
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-card {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-top: 5px solid var(--laranja);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: var(--sombra);
+    }
+
+    .hero-card img {
+      max-width: 220px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 14px;
+      display: block;
+    }
+
+    .hero-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      color: var(--azul-escuro);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    /* Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-tag {
+      width: 40px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--azul);
+    }
+
+    .card:nth-child(even) .card-tag {
+      background: var(--laranja);
+    }
+
+    .card h3 {
+      color: var(--azul-escuro);
+      font-size: 1.12rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .case-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--laranja);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Contact Box */
+    .contact-box {
+      background: var(--azul-escuro);
+      color: var(--branco);
+      border-radius: 20px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .contact-box p {
+      color: #dbeafe;
+      margin-top: 8px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-link {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 14px 18px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .contact-link:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Footer */
+    footer {
+      background: #062549;
+      color: #cbd5e1;
+      padding: 28px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Floating WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 200;
+      background: #16a34a;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 14px 18px;
+      border-radius: 999px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .whatsapp-float:hover {
+      background: #15803d;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--branco);
+        flex-direction: column;
+        padding: 18px 4%;
+        border-bottom: 1px solid var(--borda);
+        gap: 14px;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        padding: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio">
+        <img src="logo.png" alt="Logo Transforma.me" onerror="this.style.display='none'" />
+        <span>Transforma<em>.me</em></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+      <nav id="navMenu">
+        <a href="#servicos">Serviços</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+        <a class="btn btn-primary" href="https://wa.me/5591999023588?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20Transforma.me." target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Portfólio Técnico Integrado</span>
+          <h1>Soluções que <span>transformam</span> operações com conformidade e segurança.</h1>
+          <p>
+            A <strong>Transforma.me</strong> atua de forma integrada em consultoria ambiental,
+            segurança do trabalho, engenharia civil e soluções industriais — reduzindo riscos,
+            acelerando regularizações e elevando a eficiência do seu negócio.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/5591999023588?text=Ol%C3%A1%2C%20vim%20pelo%20portf%C3%B3lio%20da%20Transforma.me%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+              Falar no WhatsApp
+            </a>
+            <a class="btn btn-secondary" href="#servicos">Ver áreas de atuação</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="logo.png" alt="Marca Transforma.me" onerror="this.style.display='none'" />
+          <strong>Transforma.me</strong>
+          <small>Ambiental • Segurança do Trabalho • Civil • Industrial</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <div class="section-head">
+          <h2>Áreas de Atuação</h2>
+          <p>Atendimento técnico sob medida para empresas, obras e plantas industriais.</p>
+        </div>
+        <div class="grid-4">
+          <article class="card">
+            <div class="card-tag"></div>
+            <h3>Consultoria Ambiental</h3>
+            <p>Licenciamento ambiental, gestão de resíduos, planos de controle, relatórios e conformidade legal.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag"></div>
+            <h3>Segurança do Trabalho</h3>
+            <p>Gestão de riscos ocupacionais (PGR), inspeções de campo, treinamentos de NRs e prevenção de acidentes.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag"></div>
+            <h3>Engenharia Civil</h3>
+            <p>Laudos técnicos, vistorias, acompanhamento de execução, reformas e regularização de estruturas.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag"></div>
+            <h3>Soluções Industriais</h3>
+            <p>Adequação de processos, confiabilidade operacional, suporte em paradas e melhorias contínuas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <div class="container">
+        <div class="section-head">
+          <h2>Projetos &amp; Cases</h2>
+          <p>Substitua os exemplos abaixo pelos seus trabalhos reais, fotos de campo e resultados.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="case-meta">Ambiental &amp; Legal</span>
+            <h3>Adequar e Licenciar Operação</h3>
+            <p>Diagnóstico documental, condicionantes e suporte técnico para manutenção da licença.</p>
+          </article>
+          <article class="card">
+            <span class="case-meta">Segurança &amp; Campo</span>
+            <h3>Controle de Riscos Críticos</h3>
+            <p>Padronização de permissões, inspeções preventivas e redução de desvios operacionais.</p>
+          </article>
+          <article class="card">
+            <span class="case-meta">Civil &amp; Industrial</span>
+            <h3>Vistoria e Melhoria de Planta</h3>
+            <p>Avaliação estrutural e funcional com plano de ação priorizado por criticidade.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2>Vamos tirar seu projeto do papel?</h2>
+            <p>Entre em contato direto para orçamentos, visitas técnicas e parcerias.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="contact-link" href="https://wa.me/5591999023588?text=Ol%C3%A1%2C%20gostaria%20de%20atendimento%20da%20Transforma.me." target="_blank" rel="noopener">
+              <span>WhatsApp</span>
+              <span>+55 91 99902-3588</span>
+            </a>
+            <a class="contact-link" href="mailto:transformame.eng@gmail.com">
+              <span>E-mail</span>
+              <span>transformame.eng@gmail.com</span>
+            </a>
+            <a class="contact-link" href="https://www.instagram.com/_Transforma.me/" target="_blank" rel="noopener">
+              <span>Instagram</span>
+              <span>@_Transforma.me</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span>© <span id="year"></span> Transforma.me — Todos os direitos reservados.</span>
+      <span>transformame.eng@gmail.com</span>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5591999023588?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20Transforma.me." target="_blank" rel="noopener">
+    WhatsApp
+  </a>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById("menuBtn");
+    const navMenu = document.getElementById("navMenu");
+    menuBtn.addEventListener("click", () => navMenu.classList.toggle("open"));
+  </script>
+</body>
+</html>
