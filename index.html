@@ -1,561 +1,154 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Transforma.me | Consultoria Ambiental, Segurança do Trabalho, Civil e Industrial</title>
-  <meta name="description" content="Portfólio técnico da Transforma.me: consultoria ambiental, segurança do trabalho, engenharia civil e soluções industriais." />
-  <style>
-    :root {
-      --azul: #0b4f9c;
-      --azul-escuro: #07356a;
-      --laranja: #f37000;
-      --laranja-hover: #d86200;
-      --fundo: #f6f8fb;
-      --branco: #ffffff;
-      --texto: #1e293b;
-      --muted: #526071;
-      --borda: #e2e8f0;
-      --sombra: 0 10px 30px rgba(7, 53, 106, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
-      background: var(--fundo);
-      color: var(--texto);
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1120px, 92%);
-      margin: 0 auto;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--borda);
-    }
-
-    .nav-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 72px;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.25rem;
-      color: var(--azul);
-    }
-
-    .brand img {
-      height: 44px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .brand span em {
-      font-style: normal;
-      color: var(--laranja);
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    nav a:hover {
-      color: var(--laranja);
-    }
-
-    .menu-btn {
-      display: none;
-      background: none;
-      border: 1px solid var(--borda);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 1.1rem;
-      color: var(--azul);
-      cursor: pointer;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.96rem;
-      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
-      cursor: pointer;
-      border: 2px solid transparent;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: var(--laranja);
-      color: var(--branco);
-    }
-
-    .btn-primary:hover {
-      background: var(--laranja-hover);
-    }
-
-    .btn-secondary {
-      background: var(--branco);
-      color: var(--azul);
-      border-color: var(--azul);
-    }
-
-    .btn-secondary:hover {
-      background: #eef4fb;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 64px 0 56px;
-      background: linear-gradient(135deg, #ffffff 0%, #eef4fb 100%);
-      border-bottom: 1px solid var(--borda);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(11, 79, 156, 0.1);
-      color: var(--azul);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.15;
-      color: var(--azul-escuro);
-      margin-bottom: 16px;
-    }
-
-    h1 span {
-      color: var(--laranja);
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 26px;
-      max-width: 58ch;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-card {
-      background: var(--branco);
-      border: 1px solid var(--borda);
-      border-top: 5px solid var(--laranja);
-      border-radius: 16px;
-      padding: 28px;
-      text-align: center;
-      box-shadow: var(--sombra);
-    }
-
-    .hero-card img {
-      max-width: 220px;
-      width: 100%;
-      height: auto;
-      margin: 0 auto 14px;
-      display: block;
-    }
-
-    .hero-card small {
-      display: block;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    /* Sections */
-    section {
-      padding: 64px 0;
-    }
-
-    .section-head {
-      margin-bottom: 32px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
-      color: var(--azul-escuro);
-      margin-bottom: 8px;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      max-width: 60ch;
-    }
-
-    /* Grid */
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--branco);
-      border: 1px solid var(--borda);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: var(--sombra);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .card-tag {
-      width: 40px;
-      height: 5px;
-      border-radius: 999px;
-      background: var(--azul);
-    }
-
-    .card:nth-child(even) .card-tag {
-      background: var(--laranja);
-    }
-
-    .card h3 {
-      color: var(--azul-escuro);
-      font-size: 1.12rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .case-meta {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--laranja);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    /* Contact Box */
-    .contact-box {
-      background: var(--azul-escuro);
-      color: var(--branco);
-      border-radius: 20px;
-      padding: 40px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .contact-box p {
-      color: #dbeafe;
-      margin-top: 8px;
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .contact-link {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 14px 18px;
-      border-radius: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 600;
-      transition: background 0.2s ease;
-    }
-
-    .contact-link:hover {
-      background: rgba(255, 255, 255, 0.18);
-    }
-
-    /* Footer */
-    footer {
-      background: #062549;
-      color: #cbd5e1;
-      padding: 28px 0;
-      font-size: 0.9rem;
-    }
-
-    .footer-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    /* Floating WhatsApp */
-    .whatsapp-float {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 200;
-      background: #16a34a;
-      color: #ffffff;
-      font-weight: 700;
-      padding: 14px 18px;
-      border-radius: 999px;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .whatsapp-float:hover {
-      background: #15803d;
-    }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .hero-grid,
-      .contact-box {
-        grid-template-columns: 1fr;
-      }
-
-      .grid-4 {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .grid-3 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 680px) {
-      .menu-btn {
-        display: inline-flex;
-      }
-
-      nav {
-        display: none;
-        position: absolute;
-        top: 72px;
-        left: 0;
-        right: 0;
-        background: var(--branco);
-        flex-direction: column;
-        padding: 18px 4%;
-        border-bottom: 1px solid var(--borda);
-        gap: 14px;
-      }
-
-      nav.open {
-        display: flex;
-      }
-
-      .grid-4 {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-box {
-        padding: 26px;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Transforma.me: soluções integradas em engenharia, construção civil, segurança do trabalho e licenciamento ambiental. Castanhal, Pará.">
+  <meta name="theme-color" content="#10283e">
+  <title>Transforma.me | Engenharia, Segurança e Soluções Ambientais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27><rect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2310283e%27/><text x=%2716%27 y=%2723%27 font-size=%2720%27 font-family=%27sans-serif%27 text-anchor=%27middle%27 fill=%27%23f28c28%27>T</text></svg>">
+  <meta property="og:title" content="Transforma.me | Engenharia, Segurança e Soluções Ambientais">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <div class="container nav-wrap">
-      <a class="brand" href="#inicio">
-        <img src="logo.png" alt="Logo Transforma.me" onerror="this.style.display='none'" />
-        <span>Transforma<em>.me</em></span>
-      </a>
-      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
-      <nav id="navMenu">
-        <a href="#servicos">Serviços</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#contato">Contato</a>
-        <a class="btn btn-primary" href="https://wa.me/5591999023588?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20Transforma.me." target="_blank" rel="noopener">WhatsApp</a>
-      </nav>
-    </div>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Transforma.me - início"><span>Transforma</span><b>.me</b></a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#experiencia">Experiência</a><a href="#portfolio">Portfólio</a><a class="nav-contact" href="#contato">Fale conosco</a>
+    </nav>
   </header>
 
   <main>
     <section class="hero" id="inicio">
-      <div class="container hero-grid">
-        <div>
-          <span class="badge">Portfólio Técnico Integrado</span>
-          <h1>Soluções que <span>transformam</span> operações com conformidade e segurança.</h1>
-          <p>
-            A <strong>Transforma.me</strong> atua de forma integrada em consultoria ambiental,
-            segurança do trabalho, engenharia civil e soluções industriais — reduzindo riscos,
-            acelerando regularizações e elevando a eficiência do seu negócio.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://wa.me/5591999023588?text=Ol%C3%A1%2C%20vim%20pelo%20portf%C3%B3lio%20da%20Transforma.me%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">
-              Falar no WhatsApp
-            </a>
-            <a class="btn btn-secondary" href="#servicos">Ver áreas de atuação</a>
-          </div>
+      <div class="hero-copy">
+        <p class="eyebrow">ENGENHARIA • SEGURANÇA • MEIO AMBIENTE</p>
+        <h1>Engenharia que transforma. <em>Soluções que constroem o futuro.</em></h1>
+        <p class="hero-text">Integramos engenharia, construção civil, segurança do trabalho e licenciamento ambiental para entregar soluções completas a empresas e empreendimentos de diferentes segmentos, com foco especial no setor industrial.</p>
+        <div class="hero-actions"><a class="button button-orange" href="https://wa.me/5591999023588" target="_blank" rel="noopener">Solicite um orçamento <span>↗</span></a><a class="text-link" href="#servicos">Conheça nossas soluções <span>↓</span></a></div>
+        <div class="hero-location"><span class="location-dot"></span> CASTANHAL · PARÁ · ATUAÇÃO MULTISSETORIAL</div>
+      </div>
+      <div class="hero-media" aria-label="Vídeo institucional da Transforma.me">
+        <div class="video-frame">
+          <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/video-capa.jpg" aria-label="Vídeo institucional da Transforma.me, reproduzido sem áudio">
+            <source src="assets/video/transforma-me-sem-audio.mp4" type="video/mp4">
+            Seu navegador não suporta a reprodução de vídeo.
+          </video>
         </div>
-        <div class="hero-card">
-          <img src="logo.png" alt="Marca Transforma.me" onerror="this.style.display='none'" />
-          <strong>Transforma.me</strong>
-          <small>Ambiental • Segurança do Trabalho • Civil • Industrial</small>
-        </div>
+        <span class="media-caption">TRANSFORMA.ME · SOLUÇÕES INTEGRADAS</span>
       </div>
     </section>
 
-    <section id="servicos">
-      <div class="container">
-        <div class="section-head">
-          <h2>Áreas de Atuação</h2>
-          <p>Atendimento técnico sob medida para empresas, obras e plantas industriais.</p>
-        </div>
-        <div class="grid-4">
-          <article class="card">
-            <div class="card-tag"></div>
-            <h3>Consultoria Ambiental</h3>
-            <p>Licenciamento ambiental, gestão de resíduos, planos de controle, relatórios e conformidade legal.</p>
-          </article>
-          <article class="card">
-            <div class="card-tag"></div>
-            <h3>Segurança do Trabalho</h3>
-            <p>Gestão de riscos ocupacionais (PGR), inspeções de campo, treinamentos de NRs e prevenção de acidentes.</p>
-          </article>
-          <article class="card">
-            <div class="card-tag"></div>
-            <h3>Engenharia Civil</h3>
-            <p>Laudos técnicos, vistorias, acompanhamento de execução, reformas e regularização de estruturas.</p>
-          </article>
-          <article class="card">
-            <div class="card-tag"></div>
-            <h3>Soluções Industriais</h3>
-            <p>Adequação de processos, confiabilidade operacional, suporte em paradas e melhorias contínuas.</p>
-          </article>
-        </div>
+    <section class="intro-strip"><p>Do planejamento à execução, da conformidade à gestão.</p><span>Uma parceira para cada etapa do seu projeto.</span></section>
+
+    <section class="section about-section" id="sobre">
+      <div class="section-heading"><p class="eyebrow">QUEM SOMOS</p><h2>Conhecimento técnico para <em>transformar desafios em resultados.</em></h2></div>
+      <div class="about-content"><p class="lead">A Transforma.me atua de forma integrada em engenharia, construção civil, segurança do trabalho e licenciamento ambiental.</p><p>Reunimos capacidade de execução, gestão especializada e conformidade técnica e legal para atender empresas, obras e operações de diferentes portes e segmentos. Nossa atuação combina visão estratégica, responsabilidade e experiência prática em ambientes industriais e de infraestrutura.</p><p>A liderança técnica soma ampla experiência em coordenação, fiscalização e gerenciamento de projetos, contribuindo para soluções consistentes desde o planejamento até a entrega.</p></div>
+    </section>
+
+    <section class="section services-section" id="servicos">
+      <div class="section-heading"><p class="eyebrow">O QUE FAZEMOS</p><h2>Soluções integradas para cada <em>necessidade.</em></h2><p class="section-intro">Atuação multidisciplinar para apoiar empresas em suas demandas técnicas, operacionais e regulatórias.</p></div>
+      <div class="service-grid">
+        <article class="service-card"><img class="service-photo" src="assets/images/obras.jpg" alt="Fundação e pilares de uma obra em execução" loading="lazy" width="800" height="450"><h3>Engenharia e Construção Civil</h3><p>Preparação de terrenos, fundações, alvenaria, edificações, urbanização, instalações hidráulicas, sanitárias, de gás e prevenção contra incêndio, pintura, administração de obras e perícias.</p><a href="#contato">Consultar serviço <span>↗</span></a></article>
+        <article class="service-card"><img class="service-photo" src="assets/images/seguranca.svg" alt="Capacete de segurança" loading="lazy" width="800" height="450"><h3>Segurança do Trabalho</h3><p>Laudos, programas e gestão de requisitos ocupacionais, incluindo LTCAT, PGR, PCMSO, eSocial, CIPA, Normas Regulamentadoras e treinamentos profissionais e gerenciais.</p><a href="#contato">Consultar serviço <span>↗</span></a></article>
+        <article class="service-card"><img class="service-photo" src="assets/images/ambiental.jpg" alt="Muda brotando no solo" loading="lazy" width="800" height="450"><h3>Licenciamento e Consultoria Ambiental</h3><p>Estudos, licenças e instrumentos de gestão ambiental: LP, LI, LO, PCA, PGRS, PIGRCC, PGRH, PAE, RIAA, PRA, CAR, outorgas e auditorias ambientais.</p><a href="#contato">Consultar serviço <span>↗</span></a></article>
+        <article class="service-card"><img class="service-photo" src="assets/images/industrial.jpg" alt="Estrutura metálica em montagem" loading="lazy" width="800" height="450"><h3>Engenharia e Manutenção Industrial</h3><p>Coordenação e apoio técnico em montagem eletromecânica, estruturas metálicas, caldeiras, tubulações e manutenção preventiva e preditiva.</p><a href="#contato">Consultar serviço <span>↗</span></a></article>
       </div>
     </section>
 
-    <section id="projetos">
-      <div class="container">
-        <div class="section-head">
-          <h2>Projetos &amp; Cases</h2>
-          <p>Substitua os exemplos abaixo pelos seus trabalhos reais, fotos de campo e resultados.</p>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <span class="case-meta">Ambiental &amp; Legal</span>
-            <h3>Adequar e Licenciar Operação</h3>
-            <p>Diagnóstico documental, condicionantes e suporte técnico para manutenção da licença.</p>
-          </article>
-          <article class="card">
-            <span class="case-meta">Segurança &amp; Campo</span>
-            <h3>Controle de Riscos Críticos</h3>
-            <p>Padronização de permissões, inspeções preventivas e redução de desvios operacionais.</p>
-          </article>
-          <article class="card">
-            <span class="case-meta">Civil &amp; Industrial</span>
-            <h3>Vistoria e Melhoria de Planta</h3>
-            <p>Avaliação estrutural e funcional com plano de ação priorizado por criticidade.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+    <section class="experience-section" id="experiencia"><div class="experience-inner"><div><p class="eyebrow eyebrow-light">EXPERIÊNCIA TÉCNICA</p><h2>Vivência em projetos de <em>grande porte.</em></h2><p>Nossa liderança técnica reúne experiência em coordenação, fiscalização e gerenciamento de projetos nos segmentos de mineração, siderurgia, metalurgia, celulose, fertilizantes e etanol.</p><p class="small-note">Referências relacionadas à trajetória profissional da liderança técnica; não representam necessariamente contratos ou clientes diretos da Transforma.me.</p></div><div class="industry-list"><span>MINERAÇÃO</span><strong>S11D · Alcoa · Alunorte · Aurizona · Onça Puma</strong><span>SIDERURGIA E METALURGIA</span><strong>Projetos e operações industriais</strong><span>CELULOSE, FERTILIZANTES E ETANOL</span><strong>Rigesa · Raízen</strong></div></div></section>
 
-    <section id="contato">
-      <div class="container">
-        <div class="contact-box">
-          <div>
-            <h2>Vamos tirar seu projeto do papel?</h2>
-            <p>Entre em contato direto para orçamentos, visitas técnicas e parcerias.</p>
-          </div>
-          <div class="contact-actions">
-            <a class="contact-link" href="https://wa.me/5591999023588?text=Ol%C3%A1%2C%20gostaria%20de%20atendimento%20da%20Transforma.me." target="_blank" rel="noopener">
-              <span>WhatsApp</span>
-              <span>+55 91 99902-3588</span>
-            </a>
-            <a class="contact-link" href="mailto:transformame.eng@gmail.com">
-              <span>E-mail</span>
-              <span>transformame.eng@gmail.com</span>
-            </a>
-            <a class="contact-link" href="https://www.instagram.com/_Transforma.me/" target="_blank" rel="noopener">
-              <span>Instagram</span>
-              <span>@_Transforma.me</span>
-            </a>
-          </div>
-        </div>
+    <section class="tm-portfolio" id="portfolio">
+  <div class="tm-portfolio__head">
+    <span class="tm-eyebrow">PORTFÓLIO</span>
+    <h2>Projetos que demonstram nossa <span>capacidade técnica.</span></h2>
+    <p>
+      Veja como nosso trabalho se traduz em resultados para quem constrói, emprega e opera.
+    </p>
+  </div>
+
+  <div class="tm-filters" role="group" aria-label="Filtrar portfólio">
+    <button class="tm-filter is-active" data-filter="all" type="button" aria-pressed="true">Todos</button>
+    <button class="tm-filter" data-filter="obras" type="button" aria-pressed="false">Engenharia &amp; Obras</button>
+    <button class="tm-filter" data-filter="sst" type="button" aria-pressed="false">Segurança do Trabalho</button>
+    <button class="tm-filter" data-filter="ambiental" type="button" aria-pressed="false">Licenciamento Ambiental</button>
+    <button class="tm-filter" data-filter="industrial" type="button" aria-pressed="false">Acervo Industrial</button>
+  </div>
+
+  <div class="tm-grid">
+    <!-- Card 1 -->
+    <article class="tm-card" data-category="obras">
+      <div class="tm-card__media">
+        <img src="assets/images/portfolio-obras.svg" alt="" loading="lazy">
+        <span class="tm-badge">Engenharia &amp; Obras</span>
       </div>
-    </section>
+      <div class="tm-card__body">
+        <h3>Do terreno à entrega da obra</h3>
+        <p>
+          Acompanhamos a obra em etapas, com planejamento, organização das equipes e atenção à qualidade, para que o projeto saia do papel com segurança e controle.
+        </p>
+        <span class="tm-meta">Para empresas, comércios e empreendimentos</span>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="tm-card" data-category="sst">
+      <div class="tm-card__media">
+        <img src="assets/images/portfolio-seguranca.svg" alt="" loading="lazy">
+        <span class="tm-badge">Segurança do Trabalho</span>
+      </div>
+      <div class="tm-card__body">
+        <h3>Rotina de trabalho mais segura</h3>
+        <p>
+          Identificamos os riscos de cada ambiente, organizamos a documentação e orientamos as equipes, ajudando a empresa a prevenir acidentes e responder a fiscalizações.
+        </p>
+        <span class="tm-meta">Clientes: Macnort, Transrocha, Polimix, Forte do Camarão, Planet Bistrô e Planet Food</span>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="tm-card" data-category="ambiental">
+      <div class="tm-card__media">
+        <img src="assets/images/portfolio-ambiental.svg" alt="" loading="lazy">
+        <span class="tm-badge">Licenciamento Ambiental</span>
+      </div>
+      <div class="tm-card__body">
+        <h3>Empreendimentos em dia com o meio ambiente</h3>
+        <p>
+          Avaliamos o que a atividade exige, preparamos a documentação e acompanhamos o processo junto aos órgãos competentes, reduzindo o risco de atrasos e autuações.
+        </p>
+        <span class="tm-meta">Da implantação à operação</span>
+      </div>
+    </article>
+
+    <!-- Card 4 -->
+    <article class="tm-card" data-category="industrial">
+      <div class="tm-card__media">
+        <img src="assets/images/portfolio-industrial.svg" alt="" loading="lazy">
+        <span class="tm-badge">Acervo da Liderança</span>
+      </div>
+      <div class="tm-card__body">
+        <h3>Vivência em ambientes de alta exigência</h3>
+        <p>
+          A trajetória do sócio em grandes plantas traz para cada projeto disciplina de fiscalização, controle de prazos e cultura de segurança.
+        </p>
+        <span class="tm-meta">Referências: S11D, Alcoa, Alunorte, Aurizona, Onça Puma, Rigesa e Raízen</span>
+      </div>
+    </article>
+  </div>
+  <p class="tm-note">Imagens ilustrativas.</p>
+</section>
+
+
+    <section class="contact-section" id="contato"><div class="contact-copy"><p class="eyebrow eyebrow-light">VAMOS CONVERSAR?</p><h2>Seu próximo projeto começa com uma boa <em>conversa.</em></h2><p>Conte à nossa equipe o que sua empresa precisa. Vamos entender sua demanda e identificar como podemos contribuir.</p><a class="button button-orange" href="https://wa.me/5591999023588" target="_blank" rel="noopener">Fale pelo WhatsApp <span>↗</span></a></div><div class="contact-details"><div><span>WHATSAPP</span><a href="https://wa.me/5591999023588" target="_blank" rel="noopener">(91) 99902-3588</a></div><div><span>E-MAIL</span><a href="mailto:transformame.eng@gmail.com">transformame.eng@gmail.com</a></div><div><span>LOCALIZAÇÃO</span><p>Castanhal · Pará · Brasil</p></div></div></section>
   </main>
 
-  <footer>
-    <div class="container footer-wrap">
-      <span>© <span id="year"></span> Transforma.me — Todos os direitos reservados.</span>
-      <span>transformame.eng@gmail.com</span>
-    </div>
-  </footer>
-
-  <a class="whatsapp-float" href="https://wa.me/5591999023588?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20Transforma.me." target="_blank" rel="noopener">
-    WhatsApp
-  </a>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-    const menuBtn = document.getElementById("menuBtn");
-    const navMenu = document.getElementById("navMenu");
-    menuBtn.addEventListener("click", () => navMenu.classList.toggle("open"));
-  </script>
+  <footer class="site-footer"><a class="brand brand-footer" href="#inicio"><span>Transforma</span><b>.me</b></a><p>Engenharia, Segurança e Soluções Ambientais.</p><span>© <span id="year"></span> Transforma.me. Todos os direitos reservados.</span></footer>
+  <a class="whatsapp-float" href="https://wa.me/5591999023588" target="_blank" rel="noopener">WhatsApp</a>
+  <script src="js/script.js"></script>
 </body>
 </html>
